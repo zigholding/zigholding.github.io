@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="配置仓库、按目录选择和下载安全。"><title>下载 Git 示例库文件 | ZigHolding Obsidian 文档</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><script>try{document.documentElement.dataset.theme=localStorage.getItem("zig-doc-theme")||"light"}catch(e){}</script><link rel="stylesheet" href="assets/styles.css"><script defer src="assets/search-index.js"></script><script defer src="assets/app.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="header" id="top"><div class="header-inner"><button class="icon-button menu-btn" type="button" aria-label="打开目录" aria-expanded="false">☰</button><a class="brand" href="./"><span class="logo">N<span>·</span>C</span><span><b>ZigHolding</b><small>OBSIDIAN DOCS</small></span></a><div class="header-actions"><button type="button" class="search-btn" aria-label="搜索文档"><span class="search-icon">⌕</span> <span>搜索指南</span><kbd>Ctrl K</kbd></button><a class="desktop-link" href="https://github.com/zigholding" target="_blank" rel="noopener">GitHub ↗</a><button class="icon-button theme-btn" aria-label="切换主题" type="button">☾</button></div></div></header><div class="layout "><aside class="sidebar" aria-label="文档目录"><div class="sidebar-top">使用手册 <span>2026</span></div><nav><a class="nav-home" href="./">首页概览</a><div class="nav-group"><p>开始</p><a href="getting-started.html"><span>安装与快速入门</span></a></div><div class="nav-group"><p>Note Chain</p><a href="chain.html"><span>创建与管理笔记链</span></a><a href="explorer.html"><span>文件列表与层级缩进</span></a><a href="navigation.html"><span>快捷导航与 LongForm</span></a><a href="ai.html"><span>Web Viewer AI 对话</span></a><a href="automation.html"><span>Textarea、EasyAPI 与脚本</span></a><a href="mcp.html"><span>MCP 与本地扩展</span></a></div><div class="nav-group"><p>Note Sync</p><a href="sync.html"><span>跨库同步与插件复制</span></a><a href="publish.html"><span>README、公众号与 Word 导出</span></a><a href="feishu.html"><span>上传到飞书知识库</span></a><a href="git-download.html" class="nav-active" aria-current="page"><span>下载 Git 示例库文件</span><span aria-hidden="true">›</span></a></div><div class="nav-group"><p>实践与支持</p><a href="workflows.html"><span>四个完整工作流</span></a><a href="faq.html"><span>常见问题与反馈</span></a></div></nav><div class="sidebar-foot">按主题查阅 · 持续完善</div></aside><button class="mobile-overlay" aria-label="关闭目录" type="button"></button><main class="doc" id="main"><div class="breadcrumb"><a href="./">使用手册</a><span>›</span>Note Sync</div><article><div class="doc-tag">Note Sync · v0.6.6</div><h1>下载 Git 示例库文件</h1><p class="lede">配置仓库、按目录选择和下载安全。</p><div class="doc-content"><h2 id="section-1">从 Git 仓库下载公开示例文件</h2>
+<p>Note Sync 可以浏览指定 GitHub 或 Gitee 仓库的内容，并将选中的文件下载到当前库相应路径。这对于下载示例模板或学习脚本很方便。</p>
+<h2 id="section-2">配置仓库地址</h2>
+<p>在 Note Sync 设置的「Git 仓库」输入框内，每行填写一个含有分支名的仓库地址，例如：</p>
+<pre><code class="language-text">https://github.com/zigholding/ObsidianZ/tree/master
+https://gitee.com/zigholding/ObsidianZ/tree/master
+</code></pre>
+<p>也可以从仓库里的某个目录开始浏览：</p>
+<pre><code class="language-text">https://github.com/zigholding/ObsidianZ/tree/master/.obsidian/plugins
+</code></pre>
+<p>实际分支需存在，不一定叫 master。</p>
+<h2 id="section-3">执行下载</h2>
+<ol>
+<li>在 Obsidian 命令面板中查找「下载 Git 仓库文件」。</li>
+<li>选择需要的仓库地址。</li>
+<li>浏览文件夹，选中需要的文件。</li>
+<li>输入 <code>all</code> 可尝试下载当前列出的全部文件，不包含子文件夹中的文件。</li>
+<li>到库中确认下载的路径、文件内容和通知。</li>
+</ol>
+<p><img src="https://raw.githubusercontent.com/zigholding/obsidian-notesync-plugin/main/assets/%E4%B8%8B%E8%BD%BD%E7%AC%94%E8%AE%B0.gif" alt="下载 Git 仓库文件示例"></p>
+<h2 id="section-4">安全试用示例库</h2>
+<p>推荐先新建测试库，下载非敏感的示例 Markdown、CSS 或模板笔记。理解用途后再挑选复制到你的正式库。</p>
+<p>第三方 Git 仓库中的 JS、脚本笔记或二进制插件可能执行代码，不能因为来源是 GitHub 就认为安全。检查发布者、版本、许可证以及脚本内容再启用。</p>
+<p>尤其不要让陌生来源的插件配置覆盖你的 <code>data.json</code>，也不要复制来历不明的启动脚本。</p>
+<h2 id="section-5">下载失败怎么办？</h2>
+<ul>
+<li>检查地址是否包含正确的分支和目录。</li>
+<li>检查网络是否能够访问对应的 GitHub/Gitee API。</li>
+<li>公共接口可能受速率限制。稍后重试或检查开发者控制台报错。</li>
+<li>检查 Note Chain/EasyAPI 是否已安装和启用。</li>
+<li>如果问题仍存在，记录 Note Sync 版本、Obsidian 版本、操作系统和完整的非敏感报错信息，再向 GitHub 提交反馈。</li>
+</ul>
+<p><a href="https://github.com/zigholding/obsidian-notesync-plugin/issues">反馈下载问题</a></p>
+</div></article><div class="doc-meta">参考版本：Note Chain 2.2.3 / Note Sync 0.6.6 · 界面以当前安装版本为准</div><nav class="pagination" aria-label="章节导航"><a href="feishu.html"><small>← 上一篇</small><b>上传到飞书知识库</b></a><a href="workflows.html"><small>下一篇 →</small><b>四个完整工作流</b></a></nav></main><aside class="toc" aria-label="本页目录"><div class="toc-title">本页内容</div><a href="#section-1">从 Git 仓库下载公开示例文件</a><a href="#section-2">配置仓库地址</a><a href="#section-3">执行下载</a><a href="#section-4">安全试用示例库</a><a href="#section-5">下载失败怎么办？</a><a class="back-top" href="#top">↑ 返回顶部</a></aside></div><dialog id="search-dialog" aria-labelledby="search-label"><div class="search-modal-head"><label for="search-q" id="search-label">搜索文档</label><button class="icon-button close-search" aria-label="关闭搜索" type="button">×</button></div><input id="search-q" placeholder="试试：笔记链、公众号、严格模式…" type="search" autocomplete="off"><div class="search-results" aria-live="polite"></div><p class="search-foot">支持标题、章节和正文关键词 · Esc 关闭</p></dialog><footer class="footer"><span>Note Chain / Note Sync · 中文使用指南</span><span><a href="https://github.com/zigholding">ZigHolding</a> · <a href="https://zigholding.github.io/">个人主页</a></span></footer></body></html>

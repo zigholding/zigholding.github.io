@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="交互式笔记、脚本笔记、字数统计和可复用工具。"><title>Textarea、EasyAPI 与脚本 | ZigHolding Obsidian 文档</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><script>try{document.documentElement.dataset.theme=localStorage.getItem("zig-doc-theme")||"light"}catch(e){}</script><link rel="stylesheet" href="assets/styles.css"><script defer src="assets/search-index.js"></script><script defer src="assets/app.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="header" id="top"><div class="header-inner"><button class="icon-button menu-btn" type="button" aria-label="打开目录" aria-expanded="false">☰</button><a class="brand" href="./"><span class="logo">N<span>·</span>C</span><span><b>ZigHolding</b><small>OBSIDIAN DOCS</small></span></a><div class="header-actions"><button type="button" class="search-btn" aria-label="搜索文档"><span class="search-icon">⌕</span> <span>搜索指南</span><kbd>Ctrl K</kbd></button><a class="desktop-link" href="https://github.com/zigholding" target="_blank" rel="noopener">GitHub ↗</a><button class="icon-button theme-btn" aria-label="切换主题" type="button">☾</button></div></div></header><div class="layout "><aside class="sidebar" aria-label="文档目录"><div class="sidebar-top">使用手册 <span>2026</span></div><nav><a class="nav-home" href="./">首页概览</a><div class="nav-group"><p>开始</p><a href="getting-started.html"><span>安装与快速入门</span></a></div><div class="nav-group"><p>Note Chain</p><a href="chain.html"><span>创建与管理笔记链</span></a><a href="explorer.html"><span>文件列表与层级缩进</span></a><a href="navigation.html"><span>快捷导航与 LongForm</span></a><a href="ai.html"><span>Web Viewer AI 对话</span></a><a href="automation.html" class="nav-active" aria-current="page"><span>Textarea、EasyAPI 与脚本</span><span aria-hidden="true">›</span></a><a href="mcp.html"><span>MCP 与本地扩展</span></a></div><div class="nav-group"><p>Note Sync</p><a href="sync.html"><span>跨库同步与插件复制</span></a><a href="publish.html"><span>README、公众号与 Word 导出</span></a><a href="feishu.html"><span>上传到飞书知识库</span></a><a href="git-download.html"><span>下载 Git 示例库文件</span></a></div><div class="nav-group"><p>实践与支持</p><a href="workflows.html"><span>四个完整工作流</span></a><a href="faq.html"><span>常见问题与反馈</span></a></div></nav><div class="sidebar-foot">按主题查阅 · 持续完善</div></aside><button class="mobile-overlay" aria-label="关闭目录" type="button"></button><main class="doc" id="main"><div class="breadcrumb"><a href="./">使用手册</a><span>›</span>Note Chain</div><article><div class="doc-tag">Note Chain · v2.2.3</div><h1>Textarea、EasyAPI 与脚本</h1><p class="lede">交互式笔记、脚本笔记、字数统计和可复用工具。</p><div class="doc-content"><h2 id="section-1">Textarea：让笔记不只是静态文字</h2>
+<p>Textarea 能把 Markdown 里的特定代码块显示为可交互的面板。你可以在自己的阅读视图里输入内容、点击按钮、调用命令或脚本。</p>
+<p>试着新建一篇测试笔记，粘贴：</p>
+<pre><code class="language-markdown">```textarea
+textarea:
+  style:
+    height: 120px
+buttons:
+  - 清空: clear_area
+  - 复制: copy_area
+```
+</code></pre>
+<p>切换到阅读模式，输入几句话并尝试复制、清空。实际样式及按钮排列可能依版本有所差异。</p>
+<blockquote>
+<p>注意：按钮可以执行脚本或 Obsidian 命令，所以只运行自己理解并信任的脚本。不要将别人分享的自动化代码直接用于含重要数据的库。</p>
+</blockquote>
+<h2 id="section-2">脚本笔记</h2>
+<p>「执行当前笔记」可以在特定笔记中使用 Templater 脚本、CSS 或弹窗相关功能。「执行脚本笔记」可从配置的标签或目录选取脚本。</p>
+<ol>
+<li>安装并启用对应的依赖（例如 Templater、CustomJS，按所调用功能决定）。</li>
+<li>在 Note Chain 设置中配置脚本笔记标签或目录。</li>
+<li>创建一篇测试脚本笔记，仅执行无副作用的代码。</li>
+<li>使用命令、快捷键或 textarea 按钮调用脚本。</li>
+<li>确认结果无误后，再逐渐接入实际工作流。</li>
+</ol>
+<h2 id="section-3">EasyAPI</h2>
+<p>Note Chain 将常用 Obsidian 操作封装成 EasyAPI，供脚本笔记、Templater、Dataview 等场景使用。公开接口可从 <code>window.ea</code> 获取。</p>
+<p>例如，在自己的 Obsidian 脚本环境中查询当前文件：</p>
+<pre><code class="language-js">const ea = window.ea;
+const file = ea?.cfile;
+console.log(file?.path);
+</code></pre>
+<p>获取 Note Chain 实例：</p>
+<pre><code class="language-js">const nc = app.plugins.getPlugin('note-chain');
+const lastDaily = nc?.chain.get_last_daily_note();
+console.log(lastDaily?.path);
+</code></pre>
+<p>EasyAPI 包含文件辅助函数、编辑器、对话框、Templater、日期、Web、文件系统等工具。部分能力需要桌面端或相应插件。由于 API 会发展，编写脚本时建议以你安装的版本源码为准，不要依赖未确认的方法名。</p>
+<h2 id="section-4">字数统计</h2>
+<p>在 Note Chain 设置中启用「统计每日字数」。插件可记录写作变化，并支持忽略特定目录。示例：查询一篇笔记指定日期的新写字数。</p>
+<pre><code class="language-js">const nc = app.plugins.getPlugin('note-chain');
+const file = nc?.chain.current_note;
+if (file) {
+  const count = nc.wordcount.get_new_words(file, '2024-07-15');
+  console.log(count);
+}
+</code></pre>
+<p>建议把不希望纳入统计的模板、附件和脚本目录添加到忽略列表。</p>
+<h2 id="section-5">可搭配的插件</h2>
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>组合方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Templater</td>
+<td>运行模板、脚本、动态填充</td>
+</tr>
+<tr>
+<td>Dataview</td>
+<td>根据属性组织查询与索引</td>
+</tr>
+<tr>
+<td>CustomJS</td>
+<td>管理可复用的 JS 函数</td>
+</tr>
+<tr>
+<td>LongForm</td>
+<td>长文场景与顺序</td>
+</tr>
+<tr>
+<td>Tasks</td>
+<td>任务视图与刷新</td>
+</tr>
+<tr>
+<td>Note Sync</td>
+<td>导出、发布和跨库复制</td>
+</tr>
+</tbody>
+</table>
+<p>这些插件按需安装，并非所有基础功能的硬性依赖。</p>
+<h2 id="section-6">公开示例</h2>
+<p>作者的 <a href="https://github.com/zigholding/ObsidianZ">ObsidianZ 示例库</a> 提供真实的模板、索引、脚本和样式笔记，可下载到独立测试库学习，而不是直接覆盖日常笔记库。</p>
+</div></article><div class="doc-meta">参考版本：Note Chain 2.2.3 / Note Sync 0.6.6 · 界面以当前安装版本为准</div><nav class="pagination" aria-label="章节导航"><a href="ai.html"><small>← 上一篇</small><b>Web Viewer AI 对话</b></a><a href="mcp.html"><small>下一篇 →</small><b>MCP 与本地扩展</b></a></nav></main><aside class="toc" aria-label="本页目录"><div class="toc-title">本页内容</div><a href="#section-1">Textarea：让笔记不只是静态文字</a><a href="#section-2">脚本笔记</a><a href="#section-3">EasyAPI</a><a href="#section-4">字数统计</a><a href="#section-5">可搭配的插件</a><a href="#section-6">公开示例</a><a class="back-top" href="#top">↑ 返回顶部</a></aside></div><dialog id="search-dialog" aria-labelledby="search-label"><div class="search-modal-head"><label for="search-q" id="search-label">搜索文档</label><button class="icon-button close-search" aria-label="关闭搜索" type="button">×</button></div><input id="search-q" placeholder="试试：笔记链、公众号、严格模式…" type="search" autocomplete="off"><div class="search-results" aria-live="polite"></div><p class="search-foot">支持标题、章节和正文关键词 · Esc 关闭</p></dialog><footer class="footer"><span>Note Chain / Note Sync · 中文使用指南</span><span><a href="https://github.com/zigholding">ZigHolding</a> · <a href="https://zigholding.github.io/">个人主页</a></span></footer></body></html>

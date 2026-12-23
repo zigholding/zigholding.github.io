@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="本机 HTTP 服务、MCP、Online Vault 和 OldBuddy。"><title>MCP 与本地扩展 | ZigHolding Obsidian 文档</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><script>try{document.documentElement.dataset.theme=localStorage.getItem("zig-doc-theme")||"light"}catch(e){}</script><link rel="stylesheet" href="assets/styles.css"><script defer src="assets/search-index.js"></script><script defer src="assets/app.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="header" id="top"><div class="header-inner"><button class="icon-button menu-btn" type="button" aria-label="打开目录" aria-expanded="false">☰</button><a class="brand" href="./"><span class="logo">N<span>·</span>C</span><span><b>ZigHolding</b><small>OBSIDIAN DOCS</small></span></a><div class="header-actions"><button type="button" class="search-btn" aria-label="搜索文档"><span class="search-icon">⌕</span> <span>搜索指南</span><kbd>Ctrl K</kbd></button><a class="desktop-link" href="https://github.com/zigholding" target="_blank" rel="noopener">GitHub ↗</a><button class="icon-button theme-btn" aria-label="切换主题" type="button">☾</button></div></div></header><div class="layout "><aside class="sidebar" aria-label="文档目录"><div class="sidebar-top">使用手册 <span>2026</span></div><nav><a class="nav-home" href="./">首页概览</a><div class="nav-group"><p>开始</p><a href="getting-started.html"><span>安装与快速入门</span></a></div><div class="nav-group"><p>Note Chain</p><a href="chain.html"><span>创建与管理笔记链</span></a><a href="explorer.html"><span>文件列表与层级缩进</span></a><a href="navigation.html"><span>快捷导航与 LongForm</span></a><a href="ai.html"><span>Web Viewer AI 对话</span></a><a href="automation.html"><span>Textarea、EasyAPI 与脚本</span></a><a href="mcp.html" class="nav-active" aria-current="page"><span>MCP 与本地扩展</span><span aria-hidden="true">›</span></a></div><div class="nav-group"><p>Note Sync</p><a href="sync.html"><span>跨库同步与插件复制</span></a><a href="publish.html"><span>README、公众号与 Word 导出</span></a><a href="feishu.html"><span>上传到飞书知识库</span></a><a href="git-download.html"><span>下载 Git 示例库文件</span></a></div><div class="nav-group"><p>实践与支持</p><a href="workflows.html"><span>四个完整工作流</span></a><a href="faq.html"><span>常见问题与反馈</span></a></div></nav><div class="sidebar-foot">按主题查阅 · 持续完善</div></aside><button class="mobile-overlay" aria-label="关闭目录" type="button"></button><main class="doc" id="main"><div class="breadcrumb"><a href="./">使用手册</a><span>›</span>Note Chain</div><article><div class="doc-tag">Note Chain · v2.2.3</div><h1>MCP 与本地扩展</h1><p class="lede">本机 HTTP 服务、MCP、Online Vault 和 OldBuddy。</p><div class="doc-content"><h2 id="section-1">这是什么？</h2>
+<p>Note Chain 的桌面端 HTTP/HTTPS 服务用于在本地运行 MCP、Online Vault（浏览器读写笔记）和 OldBuddy 等扩展功能。</p>
+<blockquote>
+<p>安全提示：这类服务具备读取、写入乃至调用本地脚本的能力。仅在明确需要时开启，优先使用本机地址 <code>127.0.0.1</code>，避免直接暴露在公网或不可信网络中。发布版的默认配置可能并非只监听本机；安装后请主动核对设置。HTTPS 仅提供传输加密，不能替代身份认证。</p>
+</blockquote>
+<h2 id="section-2">在本机使用</h2>
+<ol>
+<li>使用桌面版 Obsidian，进入 Note Chain 设置。</li>
+<li>不需要网络服务就关闭总开关。</li>
+<li>需要 MCP 或 Online Vault 时，先检查监听地址，建议设置为 <code>127.0.0.1</code>。</li>
+<li>根据需要开启 HTTP 或 HTTPS；两个协议同时启用时，HTTP 端口默认比 HTTPS 端口大 1。</li>
+<li>如果需要跨设备访问，应先自行设计访问控制、认证与最小权限。不要使用真实生产知识库来测试未知脚本。</li>
+</ol>
+<p>若 HTTPS 使用自签名证书，客户端可能要求导入信任或确认。应核对证书来源，不建议关闭证书验证。</p>
+<h2 id="section-3">MCP：把脚本笔记作为工具</h2>
+<p>MCP（Model Context Protocol）可以让兼容客户端调用 Obsidian 工作流。Note Chain 将库内 Templater 脚本作为 MCP 工具来源，通常可通过 <code>mcp_tool</code> 属性或工具列表脚本组织工具。</p>
+<p>建议的实践顺序：</p>
+<ol>
+<li>安装并启用 Templater。</li>
+<li>创建仅用于阅读一篇无敏感信息的测试笔记的脚本。</li>
+<li>参考 <a href="https://github.com/zigholding/obsidian-notechain-plugin/tree/2.2.3/examples/mcp">仓库中的 MCP 示例</a> 准备工具定义，或学习 <a href="https://github.com/zigholding/ObsidianZ/tree/master/%E7%AC%94%E8%AE%B0%E7%B3%BB%E7%BB%9F/Obsidian%20MCP">ObsidianZ 中公开的 MCP 示例</a>。</li>
+<li>将兼容 MCP 客户端配置到你实际的本机端口。</li>
+<li>优先验证只读操作，再评估写入、删除和脚本执行类能力的授权。</li>
+</ol>
+<p>插件提供 Streamable HTTP MCP 和较早的 SSE 方式。根据客户端支持的传输协议填写地址。一个本地 Streamable HTTP 客户端配置示意（假设 HTTP 端口为 3001）：</p>
+<pre><code class="language-json">{
+  &quot;transport&quot;: &quot;streamable-http&quot;,
+  &quot;url&quot;: &quot;http://127.0.0.1:3001/mcp&quot;
+}
+</code></pre>
+<p>不同客户端的外层 JSON 结构可能不同，以上仅用于说明 transport 和 url 的对应关系。</p>
+<h2 id="section-4">Online Vault</h2>
+<p>Online Vault 提供浏览器访问库内笔记的桌面服务功能，包括查询、渲染和编辑 Markdown。只在你控制的本机或经过安全配置的环境中使用。正式库建议保留版本备份；浏览器编辑前确认打开的笔记和保存目标。</p>
+<h2 id="section-5">OldBuddy</h2>
+<p>OldBuddy 是 Note Chain 提供的本地聊天伴侣之一。在桌面端启用相应服务器配置后，可以使用「在 WebViewer 中打开 OldBuddy」命令打开界面。</p>
+<p>如需跨设备或长期部署，请使用符合安全要求的网络和身份验证方案。本教程不建议默认开放整个笔记库或脚本执行能力给远端客户端。</p>
+<h2 id="section-6">排错清单</h2>
+<ul>
+<li>检查是否使用桌面版 Obsidian。</li>
+<li>检查服务器总开关、协议开关和实际监听端口。</li>
+<li>确认 MCP 客户端使用匹配的传输模式。</li>
+<li>测试笔记和 Templater 依赖是否正常。</li>
+<li>先验证无副作用的只读操作，失败时查看开发者控制台的报错。</li>
+</ul>
+</div></article><div class="doc-meta">参考版本：Note Chain 2.2.3 / Note Sync 0.6.6 · 界面以当前安装版本为准</div><nav class="pagination" aria-label="章节导航"><a href="automation.html"><small>← 上一篇</small><b>Textarea、EasyAPI 与脚本</b></a><a href="sync.html"><small>下一篇 →</small><b>跨库同步与插件复制</b></a></nav></main><aside class="toc" aria-label="本页目录"><div class="toc-title">本页内容</div><a href="#section-1">这是什么？</a><a href="#section-2">在本机使用</a><a href="#section-3">MCP：把脚本笔记作为工具</a><a href="#section-4">Online Vault</a><a href="#section-5">OldBuddy</a><a href="#section-6">排错清单</a><a class="back-top" href="#top">↑ 返回顶部</a></aside></div><dialog id="search-dialog" aria-labelledby="search-label"><div class="search-modal-head"><label for="search-q" id="search-label">搜索文档</label><button class="icon-button close-search" aria-label="关闭搜索" type="button">×</button></div><input id="search-q" placeholder="试试：笔记链、公众号、严格模式…" type="search" autocomplete="off"><div class="search-results" aria-live="polite"></div><p class="search-foot">支持标题、章节和正文关键词 · Esc 关闭</p></dialog><footer class="footer"><span>Note Chain / Note Sync · 中文使用指南</span><span><a href="https://github.com/zigholding">ZigHolding</a> · <a href="https://zigholding.github.io/">个人主页</a></span></footer></body></html>

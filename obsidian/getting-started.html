@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="5 分钟完成安装，建立笔记链与第一次安全同步。"><title>安装与快速入门 | ZigHolding Obsidian 文档</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><script>try{document.documentElement.dataset.theme=localStorage.getItem("zig-doc-theme")||"light"}catch(e){}</script><link rel="stylesheet" href="assets/styles.css"><script defer src="assets/search-index.js"></script><script defer src="assets/app.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="header" id="top"><div class="header-inner"><button class="icon-button menu-btn" type="button" aria-label="打开目录" aria-expanded="false">☰</button><a class="brand" href="./"><span class="logo">N<span>·</span>C</span><span><b>ZigHolding</b><small>OBSIDIAN DOCS</small></span></a><div class="header-actions"><button type="button" class="search-btn" aria-label="搜索文档"><span class="search-icon">⌕</span> <span>搜索指南</span><kbd>Ctrl K</kbd></button><a class="desktop-link" href="https://github.com/zigholding" target="_blank" rel="noopener">GitHub ↗</a><button class="icon-button theme-btn" aria-label="切换主题" type="button">☾</button></div></div></header><div class="layout "><aside class="sidebar" aria-label="文档目录"><div class="sidebar-top">使用手册 <span>2026</span></div><nav><a class="nav-home" href="./">首页概览</a><div class="nav-group"><p>开始</p><a href="getting-started.html" class="nav-active" aria-current="page"><span>安装与快速入门</span><span aria-hidden="true">›</span></a></div><div class="nav-group"><p>Note Chain</p><a href="chain.html"><span>创建与管理笔记链</span></a><a href="explorer.html"><span>文件列表与层级缩进</span></a><a href="navigation.html"><span>快捷导航与 LongForm</span></a><a href="ai.html"><span>Web Viewer AI 对话</span></a><a href="automation.html"><span>Textarea、EasyAPI 与脚本</span></a><a href="mcp.html"><span>MCP 与本地扩展</span></a></div><div class="nav-group"><p>Note Sync</p><a href="sync.html"><span>跨库同步与插件复制</span></a><a href="publish.html"><span>README、公众号与 Word 导出</span></a><a href="feishu.html"><span>上传到飞书知识库</span></a><a href="git-download.html"><span>下载 Git 示例库文件</span></a></div><div class="nav-group"><p>实践与支持</p><a href="workflows.html"><span>四个完整工作流</span></a><a href="faq.html"><span>常见问题与反馈</span></a></div></nav><div class="sidebar-foot">按主题查阅 · 持续完善</div></aside><button class="mobile-overlay" aria-label="关闭目录" type="button"></button><main class="doc" id="main"><div class="breadcrumb"><a href="./">使用手册</a><span>›</span>开始</div><article><div class="doc-tag">Note Chain / Note Sync</div><h1>安装与快速入门</h1><p class="lede">5 分钟完成安装，建立笔记链与第一次安全同步。</p><div class="doc-content"><h2 id="section-1">先选对插件</h2>
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>主要用途</th>
+<th>适用平台</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Note Chain（笔记链）</td>
+<td>将双链笔记组织成有序主线；文件列表排序与缩进、快捷导航、AI 对话、脚本工具</td>
+<td>桌面与移动端；HTTP 服务等部分功能仅桌面端</td>
+</tr>
+<tr>
+<td>Note Sync（笔记同步）</td>
+<td>将笔记及附件复制到其他库，导出 README、公众号、Word、飞书</td>
+<td>仅桌面端；部分功能使用 Note Chain 提供的 EasyAPI</td>
+</tr>
+</tbody>
+</table>
+<p>本文档以社区发布的 Note Chain <strong>2.2.3</strong> 和 Note Sync <strong>0.6.6</strong> 为基线。后续开发版可能增加功能或调整界面。</p>
+<h2 id="section-2">从社区插件安装</h2>
+<ol>
+<li>打开 Obsidian 的「设置 → 第三方插件」。</li>
+<li>如果尚未启用第三方插件，请先阅读安全提示，再按自己的需求开启。</li>
+<li>点击「浏览」，搜索 <strong>Note Chain</strong>，安装并启用。</li>
+<li>同样搜索 <strong>Note Sync</strong>，安装并启用。</li>
+<li>打开插件的设置页，熟悉各功能开关。</li>
+</ol>
+<p>安装入口：<a href="https://community.obsidian.md/plugins/note-chain">Note Chain 社区页面</a> · <a href="https://community.obsidian.md/plugins/note-sync">Note Sync 社区页面</a></p>
+<blockquote>
+<p>Note Sync 0.6.4 起将原本内置的部分 EasyAPI 能力调整为外部依赖。如果点击跨库同步等命令没有反应，先确保 Note Chain 已更新并且启用。</p>
+</blockquote>
+<h2 id="section-3">手动安装与升级</h2>
+<p>在 <a href="https://github.com/zigholding/obsidian-notechain-plugin/releases">Note Chain Releases</a> 或 <a href="https://github.com/zigholding/obsidian-notesync-plugin/releases">Note Sync Releases</a> 下载所需版本的 <code>main.js</code>、<code>manifest.json</code>、<code>styles.css</code>（如果该版本提供）。</p>
+<p>将它们放到对应的插件目录：</p>
+<pre><code class="language-text">你的Obsidian库/
+└── .obsidian/
+    └── plugins/
+        ├── note-chain/
+        │   ├── main.js
+        │   ├── manifest.json
+        │   └── styles.css
+        └── note-sync/
+            ├── main.js
+            └── manifest.json
+</code></pre>
+<p>重新加载 Obsidian 或刷新插件列表后启用插件。请保留自己原有的 <code>data.json</code> 配置，不要用陌生来源的配置覆盖。升级前备份笔记库和插件配置，尤其是启用了自动入链、脚本执行或者严格同步的库。</p>
+<h2 id="section-4">第一次体验：五分钟建立笔记链</h2>
+<p>新建一个测试目录「写作练习」，在里面创建三篇笔记：引言、正文、结语。</p>
+<ol>
+<li>打开 Note Chain 设置，启用「根据笔记链条排序目录」。</li>
+<li>选中引言，执行「创建新笔记」，在选择类型时选「添加后置笔记」；也可以对已有笔记使用「移动为后置笔记」。</li>
+<li>以相同方式让正文连到结语。</li>
+<li>检查三篇笔记的属性和文件列表顺序。</li>
+<li>尝试「打开后置笔记」，体验按思路顺序阅读。</li>
+</ol>
+<p>下一步：<a href="chain.html">创建和管理笔记链</a>。</p>
+<h2 id="section-5">第一次体验：安全同步一篇笔记</h2>
+<p>新建一个空白测试库作为目的地。到 Note Sync 设置，添加目标库的实际根目录。</p>
+<p>选中源库的一篇无敏感信息的测试笔记，右键「同步到其它库」，选择测试库。检查笔记和嵌入附件是否按预期复制。<strong>首次测试不要打开严格模式。</strong></p>
+<p>下一步：<a href="sync.html">跨库同步与插件复制</a>。</p>
+<h2 id="section-6">去哪里学习更多</h2>
+<ul>
+<li><a href="https://github.com/zigholding/obsidian-notechain-plugin">Note Chain GitHub</a></li>
+<li><a href="https://github.com/zigholding/obsidian-notesync-plugin">Note Sync GitHub</a></li>
+<li><a href="https://github.com/zigholding/ObsidianZ">ObsidianZ 示例库</a>：包含模板笔记、脚本笔记、索引笔记等公开示例。</li>
+</ul>
+</div></article><div class="doc-meta">参考版本：Note Chain 2.2.3 / Note Sync 0.6.6 · 界面以当前安装版本为准</div><nav class="pagination" aria-label="章节导航"><a href="./"><small>← 返回</small><b>首页概览</b></a><a href="chain.html"><small>下一篇 →</small><b>创建与管理笔记链</b></a></nav></main><aside class="toc" aria-label="本页目录"><div class="toc-title">本页内容</div><a href="#section-1">先选对插件</a><a href="#section-2">从社区插件安装</a><a href="#section-3">手动安装与升级</a><a href="#section-4">第一次体验：五分钟建立笔记链</a><a href="#section-5">第一次体验：安全同步一篇笔记</a><a href="#section-6">去哪里学习更多</a><a class="back-top" href="#top">↑ 返回顶部</a></aside></div><dialog id="search-dialog" aria-labelledby="search-label"><div class="search-modal-head"><label for="search-q" id="search-label">搜索文档</label><button class="icon-button close-search" aria-label="关闭搜索" type="button">×</button></div><input id="search-q" placeholder="试试：笔记链、公众号、严格模式…" type="search" autocomplete="off"><div class="search-results" aria-live="polite"></div><p class="search-foot">支持标题、章节和正文关键词 · Esc 关闭</p></dialog><footer class="footer"><span>Note Chain / Note Sync · 中文使用指南</span><span><a href="https://github.com/zigholding">ZigHolding</a> · <a href="https://zigholding.github.io/">个人主页</a></span></footer></body></html>

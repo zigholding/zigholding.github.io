@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="PrevNote / NextNote、创建、插入、移动、重塑及自动入链。"><title>创建与管理笔记链 | ZigHolding Obsidian 文档</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><script>try{document.documentElement.dataset.theme=localStorage.getItem("zig-doc-theme")||"light"}catch(e){}</script><link rel="stylesheet" href="assets/styles.css"><script defer src="assets/search-index.js"></script><script defer src="assets/app.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="header" id="top"><div class="header-inner"><button class="icon-button menu-btn" type="button" aria-label="打开目录" aria-expanded="false">☰</button><a class="brand" href="./"><span class="logo">N<span>·</span>C</span><span><b>ZigHolding</b><small>OBSIDIAN DOCS</small></span></a><div class="header-actions"><button type="button" class="search-btn" aria-label="搜索文档"><span class="search-icon">⌕</span> <span>搜索指南</span><kbd>Ctrl K</kbd></button><a class="desktop-link" href="https://github.com/zigholding" target="_blank" rel="noopener">GitHub ↗</a><button class="icon-button theme-btn" aria-label="切换主题" type="button">☾</button></div></div></header><div class="layout "><aside class="sidebar" aria-label="文档目录"><div class="sidebar-top">使用手册 <span>2026</span></div><nav><a class="nav-home" href="./">首页概览</a><div class="nav-group"><p>开始</p><a href="getting-started.html"><span>安装与快速入门</span></a></div><div class="nav-group"><p>Note Chain</p><a href="chain.html" class="nav-active" aria-current="page"><span>创建与管理笔记链</span><span aria-hidden="true">›</span></a><a href="explorer.html"><span>文件列表与层级缩进</span></a><a href="navigation.html"><span>快捷导航与 LongForm</span></a><a href="ai.html"><span>Web Viewer AI 对话</span></a><a href="automation.html"><span>Textarea、EasyAPI 与脚本</span></a><a href="mcp.html"><span>MCP 与本地扩展</span></a></div><div class="nav-group"><p>Note Sync</p><a href="sync.html"><span>跨库同步与插件复制</span></a><a href="publish.html"><span>README、公众号与 Word 导出</span></a><a href="feishu.html"><span>上传到飞书知识库</span></a><a href="git-download.html"><span>下载 Git 示例库文件</span></a></div><div class="nav-group"><p>实践与支持</p><a href="workflows.html"><span>四个完整工作流</span></a><a href="faq.html"><span>常见问题与反馈</span></a></div></nav><div class="sidebar-foot">按主题查阅 · 持续完善</div></aside><button class="mobile-overlay" aria-label="关闭目录" type="button"></button><main class="doc" id="main"><div class="breadcrumb"><a href="./">使用手册</a><span>›</span>Note Chain</div><article><div class="doc-tag">Note Chain · v2.2.3</div><h1>创建与管理笔记链</h1><p class="lede">PrevNote / NextNote、创建、插入、移动、重塑及自动入链。</p><div class="doc-content"><h2 id="section-1">为什么需要笔记链？</h2>
+<p>双链擅长组织一张知识网络，而写文章、编教材、整理研究过程常常需要明确的前后顺序。Note Chain 在双链之上增加一条可以调整的主线。</p>
+<pre><code class="language-text">引言  ←→  基础概念  ←→  方法  ←→  实验  ←→  总结
+</code></pre>
+<p>笔记链不要求改变文件名，也不需要为每篇笔记加数字序号。它通过 Markdown 元数据保存关系，因此可以从文本中看出顺序。</p>
+<h2 id="section-2">理解 PrevNote 和 NextNote</h2>
+<p>默认使用 <code>PrevNote</code>（前置笔记）和 <code>NextNote</code>（后置笔记）。以三篇笔记为例：</p>
+<p><strong><a href="http://A.md">A.md</a></strong></p>
+<pre><code class="language-yaml">---
+NextNote: &quot;[[B]]&quot;
+---
+</code></pre>
+<p><strong><a href="http://B.md">B.md</a></strong></p>
+<pre><code class="language-yaml">---
+PrevNote: &quot;[[A]]&quot;
+NextNote: &quot;[[C]]&quot;
+---
+</code></pre>
+<p><strong><a href="http://C.md">C.md</a></strong></p>
+<pre><code class="language-yaml">---
+PrevNote: &quot;[[B]]&quot;
+---
+</code></pre>
+<p>在文件管理器开启按链排序后，A、B、C 就可以形成一个顺序。优先使用插件命令调整，而不是只修改一侧属性；手工编辑时要同时维护两端关系，尽量避免循环链、悬空链接与重名歧义。</p>
+<h2 id="section-3">创建笔记并插入链条</h2>
+<p>命令面板中搜索「创建新笔记」，选择：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>添加后置笔记</td>
+<td>插入当前笔记后面</td>
+</tr>
+<tr>
+<td>添加前置笔记</td>
+<td>插入当前笔记前面</td>
+</tr>
+<tr>
+<td>链头添加笔记</td>
+<td>插到整条链的开始</td>
+</tr>
+<tr>
+<td>链尾添加笔记</td>
+<td>插到整条链的末尾</td>
+</tr>
+<tr>
+<td>无链接</td>
+<td>仅创建笔记，不加入链</td>
+</tr>
+</tbody>
+</table>
+<p>推荐将「创建新笔记」绑定 <code>Ctrl+N</code>（在 macOS 可按实际快捷键配置），作为日常写作入口。</p>
+<p><img src="https://raw.githubusercontent.com/zigholding/obsidian-notechain-plugin/2.2.3/assets/Pasted%20image%2020240427203711.png" alt="创建新笔记演示截图"></p>
+<h2 id="section-4">调整已存在的笔记</h2>
+<ul>
+<li>「向前移动笔记节点」：A → B → C → D 中将 C 向前移动，得到 A → C → B → D。</li>
+<li>「向后移动笔记节点」：将当前笔记与它的后一项交换。</li>
+<li>「插入节点」相关命令：先选作为参照的笔记，再选择前置、后置、链头或链尾等关系。可根据设置限定候选笔记范围。</li>
+<li>文件列表右键「移动为后置笔记」：把已有笔记或文件夹安排在锚点之后。</li>
+<li>多选笔记后使用「移动为后置笔记（选中笔记）」：将多篇笔记按已有链顺序一起移动。</li>
+</ul>
+<p>如果选择跨文件夹移动，注意目标目录中可能已有同名文件；建议在移动重要笔记之前备份。</p>
+<h2 id="section-5">一次重塑整个文件夹</h2>
+<p>打开目标目录里一篇笔记，运行「重塑当前文件夹笔记链条」，选择排序依据：</p>
+<ul>
+<li>文件名，按正序或倒序排列；</li>
+<li>创建时间（ctime）；</li>
+<li>修改时间（mtime）；</li>
+<li>已有笔记链顺序（适合多个片段连成一条）。</li>
+</ul>
+<p>该操作会重新设置当前文件夹笔记的前后置关系，适合初始化或重新组织专题。已经精心编排的笔记，不应随意按文件名重塑。</p>
+<h2 id="section-6">自动补入未入链笔记</h2>
+<p>在设置中打开「创建或移入文件夹时，将未入链笔记补入链条？（不重塑已有链）」。</p>
+<p>自动入链仅针对创建或移入后尚未入链的笔记。启用前先用测试目录检查效果，重要项目的结构建议保留人工管理。对于不想参与自动处理的目录，可检查字数统计部分的忽略目录设置。</p>
+<h2 id="section-7">将线性顺序变成日常工作流</h2>
+<p>例如，把一份长报告拆成「项目背景 → 技术路线 → 实施计划 → 结果分析 → 总结」五篇笔记。后续可以通过前后跳转顺序阅读、拖动调整章节位置，再利用 <a href="publish.html">Note Sync 的多笔记导出</a> 合成完整草稿。</p>
+<p>这里的笔记链是表达结构；它不会自动生成各章节正文。</p>
+</div></article><div class="doc-meta">参考版本：Note Chain 2.2.3 / Note Sync 0.6.6 · 界面以当前安装版本为准</div><nav class="pagination" aria-label="章节导航"><a href="getting-started.html"><small>← 上一篇</small><b>安装与快速入门</b></a><a href="explorer.html"><small>下一篇 →</small><b>文件列表与层级缩进</b></a></nav></main><aside class="toc" aria-label="本页目录"><div class="toc-title">本页内容</div><a href="#section-1">为什么需要笔记链？</a><a href="#section-2">理解 PrevNote 和 NextNote</a><a href="#section-3">创建笔记并插入链条</a><a href="#section-4">调整已存在的笔记</a><a href="#section-5">一次重塑整个文件夹</a><a href="#section-6">自动补入未入链笔记</a><a href="#section-7">将线性顺序变成日常工作流</a><a class="back-top" href="#top">↑ 返回顶部</a></aside></div><dialog id="search-dialog" aria-labelledby="search-label"><div class="search-modal-head"><label for="search-q" id="search-label">搜索文档</label><button class="icon-button close-search" aria-label="关闭搜索" type="button">×</button></div><input id="search-q" placeholder="试试：笔记链、公众号、严格模式…" type="search" autocomplete="off"><div class="search-results" aria-live="polite"></div><p class="search-foot">支持标题、章节和正文关键词 · Esc 关闭</p></dialog><footer class="footer"><span>Note Chain / Note Sync · 中文使用指南</span><span><a href="https://github.com/zigholding">ZigHolding</a> · <a href="https://zigholding.github.io/">个人主页</a></span></footer></body></html>

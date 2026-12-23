@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="多种发布格式、样式与多笔记合并。"><title>README、公众号与 Word 导出 | ZigHolding Obsidian 文档</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><script>try{document.documentElement.dataset.theme=localStorage.getItem("zig-doc-theme")||"light"}catch(e){}</script><link rel="stylesheet" href="assets/styles.css"><script defer src="assets/search-index.js"></script><script defer src="assets/app.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="header" id="top"><div class="header-inner"><button class="icon-button menu-btn" type="button" aria-label="打开目录" aria-expanded="false">☰</button><a class="brand" href="./"><span class="logo">N<span>·</span>C</span><span><b>ZigHolding</b><small>OBSIDIAN DOCS</small></span></a><div class="header-actions"><button type="button" class="search-btn" aria-label="搜索文档"><span class="search-icon">⌕</span> <span>搜索指南</span><kbd>Ctrl K</kbd></button><a class="desktop-link" href="https://github.com/zigholding" target="_blank" rel="noopener">GitHub ↗</a><button class="icon-button theme-btn" aria-label="切换主题" type="button">☾</button></div></div></header><div class="layout "><aside class="sidebar" aria-label="文档目录"><div class="sidebar-top">使用手册 <span>2026</span></div><nav><a class="nav-home" href="./">首页概览</a><div class="nav-group"><p>开始</p><a href="getting-started.html"><span>安装与快速入门</span></a></div><div class="nav-group"><p>Note Chain</p><a href="chain.html"><span>创建与管理笔记链</span></a><a href="explorer.html"><span>文件列表与层级缩进</span></a><a href="navigation.html"><span>快捷导航与 LongForm</span></a><a href="ai.html"><span>Web Viewer AI 对话</span></a><a href="automation.html"><span>Textarea、EasyAPI 与脚本</span></a><a href="mcp.html"><span>MCP 与本地扩展</span></a></div><div class="nav-group"><p>Note Sync</p><a href="sync.html"><span>跨库同步与插件复制</span></a><a href="publish.html" class="nav-active" aria-current="page"><span>README、公众号与 Word 导出</span><span aria-hidden="true">›</span></a><a href="feishu.html"><span>上传到飞书知识库</span></a><a href="git-download.html"><span>下载 Git 示例库文件</span></a></div><div class="nav-group"><p>实践与支持</p><a href="workflows.html"><span>四个完整工作流</span></a><a href="faq.html"><span>常见问题与反馈</span></a></div></nav><div class="sidebar-foot">按主题查阅 · 持续完善</div></aside><button class="mobile-overlay" aria-label="关闭目录" type="button"></button><main class="doc" id="main"><div class="breadcrumb"><a href="./">使用手册</a><span>›</span>Note Sync</div><article><div class="doc-tag">Note Sync · v0.6.6</div><h1>README、公众号与 Word 导出</h1><p class="lede">多种发布格式、样式与多笔记合并。</p><div class="doc-content"><h2 id="section-1">把 Markdown 草稿变成发布内容</h2>
+<p>在 Obsidian 中写好一篇文章后，可通过 Note Sync 将它导出成仓库 README、微信公众号排版、Word/WPS 内容或合并文稿。</p>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>适合方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub 仓库</td>
+<td>导出 README</td>
+</tr>
+<tr>
+<td>微信公众号</td>
+<td>导出微信公众号</td>
+</tr>
+<tr>
+<td>Word / WPS</td>
+<td>复制为 Word 格式</td>
+</tr>
+<tr>
+<td>一组章节</td>
+<td>导出多条笔记</td>
+</tr>
+<tr>
+<td>飞书知识库</td>
+<td><a href="feishu.html">飞书上传</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-2">导出为 README</h2>
+<p>打开当前笔记，运行「设置导出笔记选项」填写：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dir</td>
+<td>输出文件所在目录</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>输出文件名</td>
+</tr>
+<tr>
+<td>Assets</td>
+<td>图片、附件保存目录</td>
+</tr>
+<tr>
+<td>RemoveMeta</td>
+<td>是否移除 YAML 元数据</td>
+</tr>
+<tr>
+<td>UseGitLink</td>
+<td>是否将附件链接转换为 Git 形式</td>
+</tr>
+</tbody>
+</table>
+<p>例如，在笔记属性中设置：</p>
+<pre><code class="language-yaml">---
+note-sync:
+  Dir: D:/GitHub/my-public-project
+  Name: README
+  Assets: ./assets
+  RemoveMeta: true
+  UseGitLink: true
+---
+</code></pre>
+<p>运行「导出当前笔记」。检查输出 README 及附件链接，确认目标目录是否为预期仓库，再自己通过 Git 提交。导出命令并不等于自动公开发布。</p>
+<h2 id="section-3">微信公众号排版</h2>
+<ol>
+<li>打开文章草稿。</li>
+<li>必要时选中想要复制的段落；无选区时导出全文。</li>
+<li>执行「导出微信公众号」（默认快捷键通常为 Alt+Shift+P）。</li>
+<li>打开微信公众号网页版编辑器，在正文区域粘贴。</li>
+<li>预览手机端显示、核对图片和标题，再决定发布。</li>
+</ol>
+<p>插件把 Markdown 转换为适合公众号编辑器的 HTML，并写入系统剪贴板。图片采用嵌入处理，以便随内容粘贴；具体编辑器仍可能调整部分样式。</p>
+<h3 id="section-4">样式定制建议</h3>
+<p>设置中有「微信公众号样式配置」，可以按 YAML 映射为不同元素选择 Templater 样式脚本。初次使用建议保持内置样式，再尝试修改标题颜色、代码块等。</p>
+<p>插件还支持 <code>cards-album</code> 并排图和自定义 <code>section@</code> 规则。复杂格式应先用独立测试文章验证，避免把未确认的排版直接以正式稿发出。</p>
+<h2 id="section-5">Word / WPS</h2>
+<ol>
+<li>打开笔记或选中文字。</li>
+<li>执行「复制为 Word 格式」或 <code>Alt+Shift+W</code>。</li>
+<li>在 Word 或 WPS 中粘贴。</li>
+<li>检查段落、表格、标题层级、图片、分页及项目编号。</li>
+</ol>
+<p>标题会尝试映射为文档的标题样式，方便后续目录、导航与格式调整。复杂公式或编辑器特有语法仍需人工检查。</p>
+<h2 id="section-6">导出多条笔记成为一篇文稿</h2>
+<p>把同一主题拆成多个 Markdown 文件，利用 Note Chain 首先调整其顺序。</p>
+<ol>
+<li>在文件列表多选所需笔记，或打开目标目录中的一篇笔记。</li>
+<li>执行「导出多条笔记」。</li>
+<li>如需选择范围，可在提示中选择 All、Brother、Subfolder 等。</li>
+<li>选择输出位置。</li>
+</ol>
+<p>合并后的纯文本会用文件名作为分隔，例如：</p>
+<pre><code class="language-text">=====
+01 引言.md
+=====
+
+引言正文……
+
+=====
+02 正文.md
+=====
+
+正文……
+</code></pre>
+<p>启用 Note Chain 时，导出将采用笔记链组织的顺序。适合整理成讲义、书稿、技术报告或后续 AI 编辑的输入。</p>
+</div></article><div class="doc-meta">参考版本：Note Chain 2.2.3 / Note Sync 0.6.6 · 界面以当前安装版本为准</div><nav class="pagination" aria-label="章节导航"><a href="sync.html"><small>← 上一篇</small><b>跨库同步与插件复制</b></a><a href="feishu.html"><small>下一篇 →</small><b>上传到飞书知识库</b></a></nav></main><aside class="toc" aria-label="本页目录"><div class="toc-title">本页内容</div><a href="#section-1">把 Markdown 草稿变成发布内容</a><a href="#section-2">导出为 README</a><a href="#section-3">微信公众号排版</a><a href="#section-5">Word / WPS</a><a href="#section-6">导出多条笔记成为一篇文稿</a><a class="back-top" href="#top">↑ 返回顶部</a></aside></div><dialog id="search-dialog" aria-labelledby="search-label"><div class="search-modal-head"><label for="search-q" id="search-label">搜索文档</label><button class="icon-button close-search" aria-label="关闭搜索" type="button">×</button></div><input id="search-q" placeholder="试试：笔记链、公众号、严格模式…" type="search" autocomplete="off"><div class="search-results" aria-live="polite"></div><p class="search-foot">支持标题、章节和正文关键词 · Esc 关闭</p></dialog><footer class="footer"><span>Note Chain / Note Sync · 中文使用指南</span><span><a href="https://github.com/zigholding">ZigHolding</a> · <a href="https://zigholding.github.io/">个人主页</a></span></footer></body></html>
