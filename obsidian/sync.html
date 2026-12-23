@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="同步笔记、附件和插件，理解严格模式。"><title>跨库同步与插件复制 | ZigHolding Obsidian 文档</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><script>try{document.documentElement.dataset.theme=localStorage.getItem("zig-doc-theme")||"light"}catch(e){}</script><link rel="stylesheet" href="assets/styles.css"><script defer src="assets/search-index.js"></script><script defer src="assets/app.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="header" id="top"><div class="header-inner"><button class="icon-button menu-btn" type="button" aria-label="打开目录" aria-expanded="false">☰</button><a class="brand" href="./"><span class="logo">N<span>·</span>C</span><span><b>ZigHolding</b><small>OBSIDIAN DOCS</small></span></a><div class="header-actions"><button type="button" class="search-btn" aria-label="搜索文档"><span class="search-icon">⌕</span> <span>搜索指南</span><kbd>Ctrl K</kbd></button><a class="desktop-link" href="https://github.com/zigholding" target="_blank" rel="noopener">GitHub ↗</a><button class="icon-button theme-btn" aria-label="切换主题" type="button">☾</button></div></div></header><div class="layout "><aside class="sidebar" aria-label="文档目录"><div class="sidebar-top">使用手册 <span>2026</span></div><nav><a class="nav-home" href="./">首页概览</a><div class="nav-group"><p>开始</p><a href="getting-started.html"><span>安装与快速入门</span></a></div><div class="nav-group"><p>Note Chain</p><a href="chain.html"><span>创建与管理笔记链</span></a><a href="explorer.html"><span>文件列表与层级缩进</span></a><a href="navigation.html"><span>快捷导航与 LongForm</span></a><a href="ai.html"><span>Web Viewer AI 对话</span></a><a href="automation.html"><span>Textarea、EasyAPI 与脚本</span></a><a href="mcp.html"><span>MCP 与本地扩展</span></a></div><div class="nav-group"><p>Note Sync</p><a href="sync.html" class="nav-active" aria-current="page"><span>跨库同步与插件复制</span><span aria-hidden="true">›</span></a><a href="publish.html"><span>README、公众号与 Word 导出</span></a><a href="feishu.html"><span>上传到飞书知识库</span></a><a href="git-download.html"><span>下载 Git 示例库文件</span></a></div><div class="nav-group"><p>实践与支持</p><a href="workflows.html"><span>四个完整工作流</span></a><a href="faq.html"><span>常见问题与反馈</span></a></div></nav><div class="sidebar-foot">按主题查阅 · 持续完善</div></aside><button class="mobile-overlay" aria-label="关闭目录" type="button"></button><main class="doc" id="main"><div class="breadcrumb"><a href="./">使用手册</a><span>›</span>Note Sync</div><article><div class="doc-tag">Note Sync · v0.6.6</div><h1>跨库同步与插件复制</h1><p class="lede">同步笔记、附件和插件，理解严格模式。</p><div class="doc-content"><h2 id="section-1">Note Sync 是什么？</h2>
+<p>Note Sync 用于不同 Obsidian 库之间的文件和附件复制、插件导出及内容发布。它可以让「日常写作库」和「公开示例库」各自独立，再选择需要共享的笔记传递。</p>
+<p>它不是自动双向云同步服务，也不是历史版本备份工具。核心场景是由用户明确发起的跨库复制与导出。</p>
+<h2 id="section-2">配置目标库</h2>
+<p>打开 Note Sync 设置，在「库目录 / Root dir of vault」中填写其他 Obsidian 库的根目录，每行一个。</p>
+<pre><code class="language-text">D:/Obsidian/个人知识库-测试
+D:/Obsidian/公开示例库
+</code></pre>
+<p>macOS/Linux 填实际绝对路径。不要填某篇笔记或插件子目录。确保路径存在、当前电脑有访问权限，并且目的地确实是你打算同步去的库。</p>
+<p><img src="https://raw.githubusercontent.com/zigholding/obsidian-notesync-plugin/0.6.6/assets/Pasted%20image%2020241215125538.png" alt="Note Sync 设置页"></p>
+<h2 id="section-3">同步一篇笔记或整个文件夹</h2>
+<ol>
+<li>在源库的文件列表右键选中文件或目录。</li>
+<li>选择「同步到其它库」。</li>
+<li>选择已有预设目录，或输入目标库根目录。</li>
+<li>到目的地检查笔记和嵌入附件。</li>
+</ol>
+<p>通常按库内的相对目录结构复制。例如源库有：</p>
+<pre><code class="language-text">项目A/
+  说明.md
+  assets/diagram.png
+</code></pre>
+<p>目标库会以对应路径保存文件，并复制按功能规则识别出的嵌入附件。目标已有同名文件时，按更新时间确定是否覆盖；涉及多个文件时，请先备份。</p>
+<h2 id="section-4">严格模式：请慎用</h2>
+<p>严格模式会从目标目录删除源端没有的笔记或附件。</p>
+<p><strong>推荐：默认关闭；第一次操作用空测试库。</strong> 只有在确定目标目录应完全镜像源目录、已经备份且确认范围无误时，才考虑启用。</p>
+<p>例如：</p>
+<ul>
+<li>私人库中的专题 A 有文件 1、2；</li>
+<li>公开库的对应目录有文件 1、2、3；</li>
+<li>开启严格模式同步专题 A 时，目标文件 3 有可能被删除。</li>
+</ul>
+<p>不要把正在双向编辑的两个工作库直接当作严格镜像目标。</p>
+<h2 id="section-5">导出已安装的插件</h2>
+<p>运行「导出插件」：</p>
+<ol>
+<li>选取当前 Obsidian 已安装的插件。</li>
+<li>选择目标库的插件保存位置。</li>
+<li>决定是否包含 <code>data.json</code> 配置；根据版本，选择弹窗可能在目录选择之后显示。</li>
+<li>检查目标插件目录及复制结果，必要时在目标库刷新插件列表。</li>
+</ol>
+<p>通常涉及 <code>main.js</code>、<code>manifest.json</code>、<code>styles.css</code> 文件（如果存在）。</p>
+<p><strong>不建议复制含账号凭证的 <code>data.json</code>。</strong> 飞书、AI 或其他插件可能把 API Key 等敏感配置保存在其中。导出公开示例库时务必跳过配置，或先清理并审核。</p>
+<h2 id="section-6">两种适合的用法</h2>
+<ul>
+<li><strong>私人主库 → 临时测试库：</strong> 在不影响原有工作流的前提下验证插件设置和笔记操作。</li>
+<li><strong>私人主库 → 公开示例库：</strong> 逐条挑选并核查可公开的笔记和附件，仅同步批准公开的资料。</li>
+</ul>
+<p>如果目标是持续的多设备双向同步，需选择专门的同步方案；Note Sync 可以补充手工导出流程，而不替代备份。</p>
+</div></article><div class="doc-meta">参考版本：Note Chain 2.2.3 / Note Sync 0.6.6 · 界面以当前安装版本为准</div><nav class="pagination" aria-label="章节导航"><a href="mcp.html"><small>← 上一篇</small><b>MCP 与本地扩展</b></a><a href="publish.html"><small>下一篇 →</small><b>README、公众号与 Word 导出</b></a></nav></main><aside class="toc" aria-label="本页目录"><div class="toc-title">本页内容</div><a href="#section-1">Note Sync 是什么？</a><a href="#section-2">配置目标库</a><a href="#section-3">同步一篇笔记或整个文件夹</a><a href="#section-4">严格模式：请慎用</a><a href="#section-5">导出已安装的插件</a><a href="#section-6">两种适合的用法</a><a class="back-top" href="#top">↑ 返回顶部</a></aside></div><dialog id="search-dialog" aria-labelledby="search-label"><div class="search-modal-head"><label for="search-q" id="search-label">搜索文档</label><button class="icon-button close-search" aria-label="关闭搜索" type="button">×</button></div><input id="search-q" placeholder="试试：笔记链、公众号、严格模式…" type="search" autocomplete="off"><div class="search-results" aria-live="polite"></div><p class="search-foot">支持标题、章节和正文关键词 · Esc 关闭</p></dialog><footer class="footer"><span>Note Chain / Note Sync · 中文使用指南</span><span><a href="https://github.com/zigholding">ZigHolding</a> · <a href="https://zigholding.github.io/">个人主页</a></span></footer></body></html>

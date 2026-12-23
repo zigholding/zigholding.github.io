@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="自建应用、位置设置、上传及再次覆盖。"><title>上传到飞书知识库 | ZigHolding Obsidian 文档</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><script>try{document.documentElement.dataset.theme=localStorage.getItem("zig-doc-theme")||"light"}catch(e){}</script><link rel="stylesheet" href="assets/styles.css"><script defer src="assets/search-index.js"></script><script defer src="assets/app.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="header" id="top"><div class="header-inner"><button class="icon-button menu-btn" type="button" aria-label="打开目录" aria-expanded="false">☰</button><a class="brand" href="./"><span class="logo">N<span>·</span>C</span><span><b>ZigHolding</b><small>OBSIDIAN DOCS</small></span></a><div class="header-actions"><button type="button" class="search-btn" aria-label="搜索文档"><span class="search-icon">⌕</span> <span>搜索指南</span><kbd>Ctrl K</kbd></button><a class="desktop-link" href="https://github.com/zigholding" target="_blank" rel="noopener">GitHub ↗</a><button class="icon-button theme-btn" aria-label="切换主题" type="button">☾</button></div></div></header><div class="layout "><aside class="sidebar" aria-label="文档目录"><div class="sidebar-top">使用手册 <span>2026</span></div><nav><a class="nav-home" href="./">首页概览</a><div class="nav-group"><p>开始</p><a href="getting-started.html"><span>安装与快速入门</span></a></div><div class="nav-group"><p>Note Chain</p><a href="chain.html"><span>创建与管理笔记链</span></a><a href="explorer.html"><span>文件列表与层级缩进</span></a><a href="navigation.html"><span>快捷导航与 LongForm</span></a><a href="ai.html"><span>Web Viewer AI 对话</span></a><a href="automation.html"><span>Textarea、EasyAPI 与脚本</span></a><a href="mcp.html"><span>MCP 与本地扩展</span></a></div><div class="nav-group"><p>Note Sync</p><a href="sync.html"><span>跨库同步与插件复制</span></a><a href="publish.html"><span>README、公众号与 Word 导出</span></a><a href="feishu.html" class="nav-active" aria-current="page"><span>上传到飞书知识库</span><span aria-hidden="true">›</span></a><a href="git-download.html"><span>下载 Git 示例库文件</span></a></div><div class="nav-group"><p>实践与支持</p><a href="workflows.html"><span>四个完整工作流</span></a><a href="faq.html"><span>常见问题与反馈</span></a></div></nav><div class="sidebar-foot">按主题查阅 · 持续完善</div></aside><button class="mobile-overlay" aria-label="关闭目录" type="button"></button><main class="doc" id="main"><div class="breadcrumb"><a href="./">使用手册</a><span>›</span>Note Sync</div><article><div class="doc-tag">Note Sync · v0.6.6</div><h1>上传到飞书知识库</h1><p class="lede">自建应用、位置设置、上传及再次覆盖。</p><div class="doc-content"><h2 id="section-1">准备一个飞书自建应用</h2>
+<p>Note Sync 0.6.6 可使用飞书开放平台 API，把 Markdown 笔记上传到知识库，适合把可共享的文档集中供团队访问。</p>
+<ol>
+<li>访问 <a href="https://open.feishu.cn">飞书开放平台</a> 创建企业自建应用。</li>
+<li>为所需功能开通相关权限：<code>wiki:wiki</code>、<code>docx:document</code>、<code>docx:document.block:convert</code>、<code>drive:drive</code>，以应用控制台及实际用途所需权限为准。</li>
+<li>按飞书要求发布应用并确认有效权限。</li>
+<li>到目标知识库页面「添加文档应用」，给该应用访问对应页面的权限。</li>
+</ol>
+<p>只给实际需要的目标知识库和父节点授权，避免开放企业全部文档。</p>
+<h2 id="section-2">配置一个或多个上传位置</h2>
+<p>打开 Note Sync 设置中的「飞书知识库」，按页面提示配置位置 YAML。每个名称可以对应一个上传目标。</p>
+<p>配置中包括应用标识、应用密钥和知识库父节点链接。多个位置使用同一应用时支持 <code>account</code> 引用。从设置内选择知识库位置或粘贴已添加文档应用的 Wiki 页面链接，再运行「测试连接」。</p>
+<p>示例（仅使用占位符，实际值应在你自己的安全环境中填写）：</p>
+<pre><code class="language-yaml">测试知识库:
+  app_id: &quot;YOUR_APP_ID&quot;
+  app_secret: &quot;YOUR_APP_SECRET&quot;
+  parent: &quot;https://example.feishu.cn/wiki/YOUR_TEST_NODE&quot;
+另一个测试位置:
+  account: 测试知识库
+  parent: &quot;https://example.feishu.cn/wiki/YOUR_OTHER_NODE&quot;
+</code></pre>
+<p>其中 <code>account</code> 引用第一个位置已经配置的应用。请把 <code>parent</code> 更换成已添加文档应用的真实目标页面，勿直接复用示例地址。</p>
+<p>不要把 App Secret 放在公开仓库、聊天截图或导出的示例库里。它会随插件配置保存在本地 <code>data.json</code>，因此不要直接把这个文件同步给其他人。</p>
+<h2 id="section-3">上传一篇笔记</h2>
+<ol>
+<li>打开要共享的 Markdown 笔记。</li>
+<li>执行「上传当前笔记到飞书知识库」。</li>
+<li>如果存在多个上传位置，则在弹窗选择正确的目的地。</li>
+<li>上传结束后打开飞书目标页面，检查标题、正文、图片和阅读权限。</li>
+</ol>
+<p>也可右键文件或文件夹，选择「上传到飞书知识库」。上传文件夹时，插件按功能规则在知识库内建立对应节点。</p>
+<h2 id="section-4">再次上传的行为</h2>
+<p>上传映射保存在笔记 frontmatter 的 <code>note-sync.Feishu</code> 中，并关联指定位置名称（Dest）。再次上传同一篇已绑定笔记，会覆盖对应飞书文档的内容，不是追加历史版本。</p>
+<p>如果希望保留历史，先在飞书端保留副本，或另外创建文档；不要误将另一篇已经协同编辑的文档覆盖。</p>
+<h2 id="section-5">常见错误</h2>
+<ul>
+<li>看不到知识空间：检查应用权限，并确认目标页面已「添加文档应用」，也可以通过设置提供该页面链接。</li>
+<li>位置已删除：恢复相同名称的位置，或在确认绑定无用后按插件提示调整原笔记绑定。</li>
+<li>文档块过多：拆成多篇笔记或较短章节后再上传。</li>
+<li>图片上传失败：检查本地文件是否存在、应用权限是否符合要求。</li>
+<li>上传权限错误：确认应用发布状态、API 权限和目标页面权限，不能只检查 App ID。</li>
+</ul>
+<p>更多 API 细节以 <a href="https://open.feishu.cn/document/">飞书开放平台文档</a> 为准。本教程的配置只涉及必要字段，不包含任何真实凭证。</p>
+</div></article><div class="doc-meta">参考版本：Note Chain 2.2.3 / Note Sync 0.6.6 · 界面以当前安装版本为准</div><nav class="pagination" aria-label="章节导航"><a href="publish.html"><small>← 上一篇</small><b>README、公众号与 Word 导出</b></a><a href="git-download.html"><small>下一篇 →</small><b>下载 Git 示例库文件</b></a></nav></main><aside class="toc" aria-label="本页目录"><div class="toc-title">本页内容</div><a href="#section-1">准备一个飞书自建应用</a><a href="#section-2">配置一个或多个上传位置</a><a href="#section-3">上传一篇笔记</a><a href="#section-4">再次上传的行为</a><a href="#section-5">常见错误</a><a class="back-top" href="#top">↑ 返回顶部</a></aside></div><dialog id="search-dialog" aria-labelledby="search-label"><div class="search-modal-head"><label for="search-q" id="search-label">搜索文档</label><button class="icon-button close-search" aria-label="关闭搜索" type="button">×</button></div><input id="search-q" placeholder="试试：笔记链、公众号、严格模式…" type="search" autocomplete="off"><div class="search-results" aria-live="polite"></div><p class="search-foot">支持标题、章节和正文关键词 · Esc 关闭</p></dialog><footer class="footer"><span>Note Chain / Note Sync · 中文使用指南</span><span><a href="https://github.com/zigholding">ZigHolding</a> · <a href="https://zigholding.github.io/">个人主页</a></span></footer></body></html>

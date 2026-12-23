@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="长文、公开示例库、AI 写作与独立测试库。"><title>四个完整工作流 | ZigHolding Obsidian 文档</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><script>try{document.documentElement.dataset.theme=localStorage.getItem("zig-doc-theme")||"light"}catch(e){}</script><link rel="stylesheet" href="assets/styles.css"><script defer src="assets/search-index.js"></script><script defer src="assets/app.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="header" id="top"><div class="header-inner"><button class="icon-button menu-btn" type="button" aria-label="打开目录" aria-expanded="false">☰</button><a class="brand" href="./"><span class="logo">N<span>·</span>C</span><span><b>ZigHolding</b><small>OBSIDIAN DOCS</small></span></a><div class="header-actions"><button type="button" class="search-btn" aria-label="搜索文档"><span class="search-icon">⌕</span> <span>搜索指南</span><kbd>Ctrl K</kbd></button><a class="desktop-link" href="https://github.com/zigholding" target="_blank" rel="noopener">GitHub ↗</a><button class="icon-button theme-btn" aria-label="切换主题" type="button">☾</button></div></div></header><div class="layout "><aside class="sidebar" aria-label="文档目录"><div class="sidebar-top">使用手册 <span>2026</span></div><nav><a class="nav-home" href="./">首页概览</a><div class="nav-group"><p>开始</p><a href="getting-started.html"><span>安装与快速入门</span></a></div><div class="nav-group"><p>Note Chain</p><a href="chain.html"><span>创建与管理笔记链</span></a><a href="explorer.html"><span>文件列表与层级缩进</span></a><a href="navigation.html"><span>快捷导航与 LongForm</span></a><a href="ai.html"><span>Web Viewer AI 对话</span></a><a href="automation.html"><span>Textarea、EasyAPI 与脚本</span></a><a href="mcp.html"><span>MCP 与本地扩展</span></a></div><div class="nav-group"><p>Note Sync</p><a href="sync.html"><span>跨库同步与插件复制</span></a><a href="publish.html"><span>README、公众号与 Word 导出</span></a><a href="feishu.html"><span>上传到飞书知识库</span></a><a href="git-download.html"><span>下载 Git 示例库文件</span></a></div><div class="nav-group"><p>实践与支持</p><a href="workflows.html" class="nav-active" aria-current="page"><span>四个完整工作流</span><span aria-hidden="true">›</span></a><a href="faq.html"><span>常见问题与反馈</span></a></div></nav><div class="sidebar-foot">按主题查阅 · 持续完善</div></aside><button class="mobile-overlay" aria-label="关闭目录" type="button"></button><main class="doc" id="main"><div class="breadcrumb"><a href="./">使用手册</a><span>›</span>实践与支持</div><article><div class="doc-tag">Note Chain / Note Sync</div><h1>四个完整工作流</h1><p class="lede">长文、公开示例库、AI 写作与独立测试库。</p><div class="doc-content"><h2 id="section-1">场景一：把一组想法写成一篇长文章</h2>
+<ol>
+<li>建立「文章主题」文件夹，利用 Note Chain 为各章节确定前后顺序。</li>
+<li>对子标题用层级缩进表达章节从属关系。</li>
+<li>通过前后置快捷键顺序浏览，按需要调整章节。</li>
+<li>利用 Web Viewer AI 中的提示词模板，选择必要素材，辅助整理每个章节。</li>
+<li>通过 Note Sync 导出多条笔记合成文稿。</li>
+<li>在最终草稿上进行一次通读，再按需要导出公众号或 Word。</li>
+</ol>
+<pre><code class="language-text">零散笔记 → 笔记链 → 分章节写作 → 合并文稿 → 发布
+</code></pre>
+<h2 id="section-2">场景二：维护一份公开示例库</h2>
+<p>在个人主库外创建独立的公开示例库。不要开放完整私人库。</p>
+<ol>
+<li>利用 Note Chain 组织脚本、索引和教程。</li>
+<li>复核每篇需要公开的笔记、附件和引用内容。</li>
+<li>使用 Note Sync 选择性同步到示例库，关闭严格模式直到确定镜像范围。</li>
+<li>在示例库中打开并测试所有公开操作。</li>
+<li>通过 Git 管理源文件和 README 版本。保持密码、个人路径、API Key、插件 data.json 不公开。</li>
+</ol>
+<h2 id="section-3">场景三：知识库与 AI 辅助写作</h2>
+<ul>
+<li>使用 Note Chain 组织背景资料、已有研究和当前任务；</li>
+<li>使用可复用提示模板明确写作对象、任务和风格；</li>
+<li>通过添加参考笔记为 AI 提供明确上下文，而不是复制整个文件夹；</li>
+<li>人工核实生成事实和引用后，将结果纳入自己的笔记；</li>
+<li>利用 Note Sync 将最终文稿复制到 Word、公众号或飞书。</li>
+</ul>
+<p>将 AI 输入视为一次对外资料分享，只使用你明确允许传给对应服务的内容。</p>
+<h2 id="section-4">场景四：在测试库快速验证插件升级</h2>
+<ol>
+<li>对正式笔记库做备份，保留旧插件的发布版。</li>
+<li>在独立测试库安装或更新 Note Chain、Note Sync。</li>
+<li>用 Note Sync 导出必要插件文件，不直接复制私密配置。</li>
+<li>准备少量三五篇笔记，验证链首、链尾移动、目录排序及属性修改。</li>
+<li>用一篇带附件的笔记测试跨库复制，再尝试 Word/公众号导出。</li>
+<li>确认测试结果符合预期后，再升级正式工作库。</li>
+</ol>
+<h2 id="section-5">效率建议</h2>
+<p>先熟悉基础命令，再逐步引入自动化。笔记链的价值是让顺序可见且可调整，Note Sync 的价值是让已经整理好的内容更易传递；二者互相配合，却不要求每个用户使用所有高级功能。</p>
+</div></article><div class="doc-meta">参考版本：Note Chain 2.2.3 / Note Sync 0.6.6 · 界面以当前安装版本为准</div><nav class="pagination" aria-label="章节导航"><a href="git-download.html"><small>← 上一篇</small><b>下载 Git 示例库文件</b></a><a href="faq.html"><small>下一篇 →</small><b>常见问题与反馈</b></a></nav></main><aside class="toc" aria-label="本页目录"><div class="toc-title">本页内容</div><a href="#section-1">场景一：把一组想法写成一篇长文章</a><a href="#section-2">场景二：维护一份公开示例库</a><a href="#section-3">场景三：知识库与 AI 辅助写作</a><a href="#section-4">场景四：在测试库快速验证插件升级</a><a href="#section-5">效率建议</a><a class="back-top" href="#top">↑ 返回顶部</a></aside></div><dialog id="search-dialog" aria-labelledby="search-label"><div class="search-modal-head"><label for="search-q" id="search-label">搜索文档</label><button class="icon-button close-search" aria-label="关闭搜索" type="button">×</button></div><input id="search-q" placeholder="试试：笔记链、公众号、严格模式…" type="search" autocomplete="off"><div class="search-results" aria-live="polite"></div><p class="search-foot">支持标题、章节和正文关键词 · Esc 关闭</p></dialog><footer class="footer"><span>Note Chain / Note Sync · 中文使用指南</span><span><a href="https://github.com/zigholding">ZigHolding</a> · <a href="https://zigholding.github.io/">个人主页</a></span></footer></body></html>

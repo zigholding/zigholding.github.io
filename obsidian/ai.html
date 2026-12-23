@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="提示词模板、占位符、参考笔记与上下文。"><title>Web Viewer AI 对话 | ZigHolding Obsidian 文档</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><script>try{document.documentElement.dataset.theme=localStorage.getItem("zig-doc-theme")||"light"}catch(e){}</script><link rel="stylesheet" href="assets/styles.css"><script defer src="assets/search-index.js"></script><script defer src="assets/app.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="header" id="top"><div class="header-inner"><button class="icon-button menu-btn" type="button" aria-label="打开目录" aria-expanded="false">☰</button><a class="brand" href="./"><span class="logo">N<span>·</span>C</span><span><b>ZigHolding</b><small>OBSIDIAN DOCS</small></span></a><div class="header-actions"><button type="button" class="search-btn" aria-label="搜索文档"><span class="search-icon">⌕</span> <span>搜索指南</span><kbd>Ctrl K</kbd></button><a class="desktop-link" href="https://github.com/zigholding" target="_blank" rel="noopener">GitHub ↗</a><button class="icon-button theme-btn" aria-label="切换主题" type="button">☾</button></div></div></header><div class="layout "><aside class="sidebar" aria-label="文档目录"><div class="sidebar-top">使用手册 <span>2026</span></div><nav><a class="nav-home" href="./">首页概览</a><div class="nav-group"><p>开始</p><a href="getting-started.html"><span>安装与快速入门</span></a></div><div class="nav-group"><p>Note Chain</p><a href="chain.html"><span>创建与管理笔记链</span></a><a href="explorer.html"><span>文件列表与层级缩进</span></a><a href="navigation.html"><span>快捷导航与 LongForm</span></a><a href="ai.html" class="nav-active" aria-current="page"><span>Web Viewer AI 对话</span><span aria-hidden="true">›</span></a><a href="automation.html"><span>Textarea、EasyAPI 与脚本</span></a><a href="mcp.html"><span>MCP 与本地扩展</span></a></div><div class="nav-group"><p>Note Sync</p><a href="sync.html"><span>跨库同步与插件复制</span></a><a href="publish.html"><span>README、公众号与 Word 导出</span></a><a href="feishu.html"><span>上传到飞书知识库</span></a><a href="git-download.html"><span>下载 Git 示例库文件</span></a></div><div class="nav-group"><p>实践与支持</p><a href="workflows.html"><span>四个完整工作流</span></a><a href="faq.html"><span>常见问题与反馈</span></a></div></nav><div class="sidebar-foot">按主题查阅 · 持续完善</div></aside><button class="mobile-overlay" aria-label="关闭目录" type="button"></button><main class="doc" id="main"><div class="breadcrumb"><a href="./">使用手册</a><span>›</span>Note Chain</div><article><div class="doc-tag">Note Chain · v2.2.3</div><h1>Web Viewer AI 对话</h1><p class="lede">提示词模板、占位符、参考笔记与上下文。</p><div class="doc-content"><h2 id="section-1">让 Obsidian 里的笔记成为 AI 的上下文</h2>
+<p>Note Chain 的 WebViewer LLM 在 Obsidian 内置 Web Viewer 中使用 AI 网站。你可以把选中文字、当前笔记和主动选择的参考笔记组装成提示词，而不是反复手工复制内容。</p>
+<p>部分操作依赖当前网站的页面元素和登录状态，建议使用支持的桌面 Obsidian Web Viewer。支持网站包含 ChatGPT、Kimi、Claude、DeepSeek、Gemini、豆包、腾讯元宝和 ChatGLM；网站界面更新后可能需要重新配置选择器。</p>
+<h2 id="section-2">第一次与目标文件对话</h2>
+<ol>
+<li>启用 Obsidian 的内置 Web Viewer 核心插件。</li>
+<li>打开希望使用的 AI 网站，在自己的浏览器页面完成登录。</li>
+<li>在 Note Chain 的「Web viewer AI」设置里查看提示词笔记标签、参考笔记和剪贴板等选项。</li>
+<li>新建一个模板笔记，为它设置插件所筛选的标签（例如 prompt）。</li>
+<li>打开一篇用于练习的笔记，执行「WebviewLLM: 与目标文件对话」，选择模板及目标 AI。推荐绑定 Alt+F。</li>
+</ol>
+<p>如果没有可用的 AI 页面，可以先使用复制最终提示词的配置排查模板，再自行粘贴。</p>
+<h2 id="section-3">提示词模板一：总结当前笔记</h2>
+<p>将以下内容写入一篇符合提示词标签设置的笔记。</p>
+<pre><code class="language-text">请基于以下笔记，归纳核心观点、关键证据和下一步行动。
+
+笔记内容：
+${tfile.content}
+</code></pre>
+<p>执行对话命令时，当前笔记去元数据后的正文会进入占位符。如果想明确包含当前笔记文件名、路径等信息，请按需使用相应占位符。</p>
+<h2 id="section-4">提示词模板二：让用户补充输入</h2>
+<pre><code class="language-text">你是一名写作编辑。
+
+目标读者：${prompt.reader}
+写作主题：${prompt.topic}
+素材：
+${tfile.content}
+
+请写一篇结构清晰的中文文章，保留素材中的重要事实。
+</code></pre>
+<p>插件遇到 <code>${prompt.xxx}</code> 时会弹窗询问，然后把输入填入模板。</p>
+<h2 id="section-5">提示词模板三：主动引用其他笔记</h2>
+<pre><code class="language-text">请回答问题：${prompt.question}
+
+以下是补充背景：
+${[[术语表]]}
+${[[项目背景]]}
+</code></pre>
+<p>模板中的引用会读取对应笔记，可根据需要通过 Templater 处理。这不意味着 AI 可以自行访问整个库，只有被组装进入提示词的实际内容才会被发给所选 AI。</p>
+<h2 id="section-6">常用占位符</h2>
+<table>
+<thead>
+<tr>
+<th>占位符</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>${selection}</code></td>
+<td>选中的文本</td>
+</tr>
+<tr>
+<td><code>${tfile.basename}</code></td>
+<td>当前笔记名称</td>
+</tr>
+<tr>
+<td><code>${tfile.path}</code></td>
+<td>当前笔记相对路径</td>
+</tr>
+<tr>
+<td><code>${tfile.content}</code></td>
+<td>去除元数据的笔记内容</td>
+</tr>
+<tr>
+<td><code>${tfile.brothers}</code></td>
+<td>同级笔记名称列表</td>
+</tr>
+<tr>
+<td><code>${[[笔记名]]}</code></td>
+<td>引用指定笔记</td>
+</tr>
+<tr>
+<td><code>${prompt.xxx}</code></td>
+<td>交互填写提示参数</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-7">参考笔记与前后处理</h2>
+<ul>
+<li><strong>添加参考笔记</strong>：发送前选择参考资料，插件将多篇笔记组织成结构化的上下文。</li>
+<li>模板的参考范围可由 frontmatter 中的 <code>reference</code> 配置。常见范围包括 <code>link</code>（相关链接）、<code>folder</code>（模板目录）、<code>all</code>（全库候选），尽量只选择完成任务必需的资料。</li>
+<li>预处理模板在发送前改写提示词；后处理模板在得到回复后执行，可用于摘录或二次整理。</li>
+<li>开启写入剪贴板后，可检查实际组装的完整提示词。</li>
+</ul>
+<p>建议先从一个稳定的简单模板开始，再逐个加入预处理、参考和后处理，便于定位问题。</p>
+<blockquote>
+<p>发送前请确认内容允许传给相应的 AI 服务。避免把私人信息、密码或不宜外发的工作资料加入模板和参考区。安装插件不改变第三方 AI 服务的数据使用规则。</p>
+</blockquote>
+<h2 id="section-8">常见故障</h2>
+<ul>
+<li>页面未登录：先完成对应网站的正常登录。</li>
+<li>无选中文字却使用了 <code>${selection}</code>：选择文本或换成当前笔记内容。</li>
+<li>AI 网站页面改版：检查实际目标及插件的 selector 配置。</li>
+<li>模板输出不对：开启剪贴板调试，先只保留 <code>${tfile.content}</code>。</li>
+</ul>
+<p>详见原作者的 <a href="https://github.com/zigholding/obsidian-notechain-plugin/blob/2.2.3/cmd_chat_with_target_tfile%20%E7%94%A8%E6%B3%95.md">cmd_chat_with_target_tfile 用法</a>。</p>
+</div></article><div class="doc-meta">参考版本：Note Chain 2.2.3 / Note Sync 0.6.6 · 界面以当前安装版本为准</div><nav class="pagination" aria-label="章节导航"><a href="navigation.html"><small>← 上一篇</small><b>快捷导航与 LongForm</b></a><a href="automation.html"><small>下一篇 →</small><b>Textarea、EasyAPI 与脚本</b></a></nav></main><aside class="toc" aria-label="本页目录"><div class="toc-title">本页内容</div><a href="#section-1">让 Obsidian 里的笔记成为 AI 的上下文</a><a href="#section-2">第一次与目标文件对话</a><a href="#section-3">提示词模板一：总结当前笔记</a><a href="#section-4">提示词模板二：让用户补充输入</a><a href="#section-5">提示词模板三：主动引用其他笔记</a><a href="#section-6">常用占位符</a><a href="#section-7">参考笔记与前后处理</a><a href="#section-8">常见故障</a><a class="back-top" href="#top">↑ 返回顶部</a></aside></div><dialog id="search-dialog" aria-labelledby="search-label"><div class="search-modal-head"><label for="search-q" id="search-label">搜索文档</label><button class="icon-button close-search" aria-label="关闭搜索" type="button">×</button></div><input id="search-q" placeholder="试试：笔记链、公众号、严格模式…" type="search" autocomplete="off"><div class="search-results" aria-live="polite"></div><p class="search-foot">支持标题、章节和正文关键词 · Esc 关闭</p></dialog><footer class="footer"><span>Note Chain / Note Sync · 中文使用指南</span><span><a href="https://github.com/zigholding">ZigHolding</a> · <a href="https://zigholding.github.io/">个人主页</a></span></footer></body></html>

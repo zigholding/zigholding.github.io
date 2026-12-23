@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="打开和定位笔记、前后跳转、快捷键与长文编排。"><title>快捷导航与 LongForm | ZigHolding Obsidian 文档</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><script>try{document.documentElement.dataset.theme=localStorage.getItem("zig-doc-theme")||"light"}catch(e){}</script><link rel="stylesheet" href="assets/styles.css"><script defer src="assets/search-index.js"></script><script defer src="assets/app.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="header" id="top"><div class="header-inner"><button class="icon-button menu-btn" type="button" aria-label="打开目录" aria-expanded="false">☰</button><a class="brand" href="./"><span class="logo">N<span>·</span>C</span><span><b>ZigHolding</b><small>OBSIDIAN DOCS</small></span></a><div class="header-actions"><button type="button" class="search-btn" aria-label="搜索文档"><span class="search-icon">⌕</span> <span>搜索指南</span><kbd>Ctrl K</kbd></button><a class="desktop-link" href="https://github.com/zigholding" target="_blank" rel="noopener">GitHub ↗</a><button class="icon-button theme-btn" aria-label="切换主题" type="button">☾</button></div></div></header><div class="layout "><aside class="sidebar" aria-label="文档目录"><div class="sidebar-top">使用手册 <span>2026</span></div><nav><a class="nav-home" href="./">首页概览</a><div class="nav-group"><p>开始</p><a href="getting-started.html"><span>安装与快速入门</span></a></div><div class="nav-group"><p>Note Chain</p><a href="chain.html"><span>创建与管理笔记链</span></a><a href="explorer.html"><span>文件列表与层级缩进</span></a><a href="navigation.html" class="nav-active" aria-current="page"><span>快捷导航与 LongForm</span><span aria-hidden="true">›</span></a><a href="ai.html"><span>Web Viewer AI 对话</span></a><a href="automation.html"><span>Textarea、EasyAPI 与脚本</span></a><a href="mcp.html"><span>MCP 与本地扩展</span></a></div><div class="nav-group"><p>Note Sync</p><a href="sync.html"><span>跨库同步与插件复制</span></a><a href="publish.html"><span>README、公众号与 Word 导出</span></a><a href="feishu.html"><span>上传到飞书知识库</span></a><a href="git-download.html"><span>下载 Git 示例库文件</span></a></div><div class="nav-group"><p>实践与支持</p><a href="workflows.html"><span>四个完整工作流</span></a><a href="faq.html"><span>常见问题与反馈</span></a></div></nav><div class="sidebar-foot">按主题查阅 · 持续完善</div></aside><button class="mobile-overlay" aria-label="关闭目录" type="button"></button><main class="doc" id="main"><div class="breadcrumb"><a href="./">使用手册</a><span>›</span>Note Chain</div><article><div class="doc-tag">Note Chain · v2.2.3</div><h1>快捷导航与 LongForm</h1><p class="lede">打开和定位笔记、前后跳转、快捷键与长文编排。</p><div class="doc-content"><h2 id="section-1">快速打开和定位</h2>
+<p>在命令面板（通常 <code>Ctrl+P</code>）搜索下列命令名称，并到设置 → 快捷键按习惯绑定。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>打开文件</td>
+<td>从笔记列表快速搜索打开</td>
+</tr>
+<tr>
+<td>打开并定位笔记</td>
+<td>打开笔记并在文件列表定位</td>
+</tr>
+<tr>
+<td>定位当前笔记</td>
+<td>将正在阅读的笔记显示在文件列表</td>
+</tr>
+<tr>
+<td>智能打开文件</td>
+<td>先挑选笔记范围，再选具体笔记</td>
+</tr>
+<tr>
+<td>打开前置笔记 / 打开后置笔记</td>
+<td>按笔记链阅读，推荐 Alt+← / Alt+→</td>
+</tr>
+<tr>
+<td>右侧页面打开前置笔记 / 打开后置笔记</td>
+<td>在双栏或分屏阅读场景中顺序浏览右侧笔记</td>
+</tr>
+<tr>
+<td>弹窗中打开笔记 / 页面中打开笔记</td>
+<td>以弹窗或独立视图查看笔记</td>
+</tr>
+</tbody>
+</table>
+<p><img src="https://raw.githubusercontent.com/zigholding/obsidian-notechain-plugin/2.2.3/assets/Pasted%20image%2020240728182019.png" alt="打开笔记的快捷选择"></p>
+<p>「智能打开文件」可根据需要选择同级笔记、入链、出链、近期笔记、当前链条等范围，减少全库找笔记的次数。</p>
+<h2 id="section-2">推荐的一组快捷键</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>推荐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创建并插入笔记</td>
+<td>Ctrl+N</td>
+</tr>
+<tr>
+<td>向前 / 向后移动笔记节点</td>
+<td>Alt+PgUp / Alt+PgDn</td>
+</tr>
+<tr>
+<td>插入节点</td>
+<td>Alt+I</td>
+</tr>
+<tr>
+<td>打开前置 / 后置笔记</td>
+<td>Alt+← / Alt+→</td>
+</tr>
+<tr>
+<td>执行当前笔记</td>
+<td>Alt+R</td>
+</tr>
+<tr>
+<td>与目标文件对话</td>
+<td>Alt+F</td>
+</tr>
+</tbody>
+</table>
+<p>这是可以参考的一组习惯，而非所有版本的默认配置；Obsidian 的快捷键设置是最终依据。</p>
+<h2 id="section-3">与 LongForm 一起写长文</h2>
+<p>可选安装 LongForm 插件。Note Chain 提供两种方向的转换：</p>
+<ol>
+<li>「根据笔记链条，重置 LongForm 场景」：先用 Note Chain 组织目录，然后在该目录的同名笔记中生成或更新 LongForm 项目场景。</li>
+<li>「根据 LongForm 重置笔记链条」：根据已有 LongForm 场景顺序修改前后置关系。</li>
+</ol>
+<p>两者还可以同步嵌套场景与 <code>notechain.level</code>（笔记链缩进）。使用任何一个「重置」命令前先确认哪一种结构是本次的主版本，避免将已有手工顺序覆盖。</p>
+<h2 id="section-4">其他实用工具</h2>
+<p>Note Chain 还提供批量设置 YAML 属性、正则表达式替换笔记内容、Mermaid 图生成、脚本笔记执行、CSS 样式开关等。</p>
+<p>批量操作会修改真实笔记。先在副本上验证筛选范围与结果，再应用到正式库。正则替换尤其应检查匹配项。</p>
+<h2 id="section-5">例子：分屏阅读一条主线</h2>
+<p>左侧打开目录或索引笔记，右侧打开链条第一篇。使用右侧前/后置命令切换右侧笔记，左侧索引保持不变。这适合按章节浏览、核对材料和写长文。</p>
+<p>可继续学习 <a href="automation.html">Textarea 与 EasyAPI</a> 或 <a href="ai.html">Web Viewer AI</a>。</p>
+</div></article><div class="doc-meta">参考版本：Note Chain 2.2.3 / Note Sync 0.6.6 · 界面以当前安装版本为准</div><nav class="pagination" aria-label="章节导航"><a href="explorer.html"><small>← 上一篇</small><b>文件列表与层级缩进</b></a><a href="ai.html"><small>下一篇 →</small><b>Web Viewer AI 对话</b></a></nav></main><aside class="toc" aria-label="本页目录"><div class="toc-title">本页内容</div><a href="#section-1">快速打开和定位</a><a href="#section-2">推荐的一组快捷键</a><a href="#section-3">与 LongForm 一起写长文</a><a href="#section-4">其他实用工具</a><a href="#section-5">例子：分屏阅读一条主线</a><a class="back-top" href="#top">↑ 返回顶部</a></aside></div><dialog id="search-dialog" aria-labelledby="search-label"><div class="search-modal-head"><label for="search-q" id="search-label">搜索文档</label><button class="icon-button close-search" aria-label="关闭搜索" type="button">×</button></div><input id="search-q" placeholder="试试：笔记链、公众号、严格模式…" type="search" autocomplete="off"><div class="search-results" aria-live="polite"></div><p class="search-foot">支持标题、章节和正文关键词 · Esc 关闭</p></dialog><footer class="footer"><span>Note Chain / Note Sync · 中文使用指南</span><span><a href="https://github.com/zigholding">ZigHolding</a> · <a href="https://zigholding.github.io/">个人主页</a></span></footer></body></html>
